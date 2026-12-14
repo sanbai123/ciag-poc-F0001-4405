@@ -1,0 +1,12 @@
+name: PR head_ref injection PoC
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Simulate vulnerable sonar step (unquoted github.head_ref in run)
+      run: echo -Dsonar.pullrequest.branch=${{ github.head_ref }}
